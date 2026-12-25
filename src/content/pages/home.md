@@ -1,0 +1,125 @@
+---
+title: "Home"
+meta_title: "JMVV Technologies | Custom Software Development & IT Services"
+description: "From custom web platforms and enterprise software to mobile apps and AI automation, JMVV Technologies engineers digital solutions built to scale."
+image: ""
+draft: false
+
+banner:
+  title: "Engineering Digital Solutions That <strong>Move Businesses Forward.</strong>"
+  content: "From powerful web platforms and enterprise software to mobile applications, AI-driven solutions, and intelligent automation, JMVV Technologies builds technology tailored to your business goals."
+  button_primary:
+    enable: true
+    label: "Start a Project"
+    link: "/contact"
+  button_secondary:
+    enable: true
+    label: "Explore Our Services"
+    link: "/services"
+
+value_props:
+  enable: true
+  title: "Custom Software Solutions <strong>Engineered for Scale</strong>"
+  content: "From full-stack web platforms and enterprise systems to AI and custom bots—we build the technology your business runs on."
+  items:
+    - logo: "/images/value-proposition/values-icon-1.svg"
+      title: "Web Development"
+      description: "Custom websites, SaaS platforms, web applications, e-commerce, and full-stack systems built for performance and scale."
+      link: "/services"
+      list:
+        - "Custom websites"
+        - "SaaS platforms"
+        - "APIs"
+        - "Full-stack apps"
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "Enterprise Software"
+      description: "ERP, CRM, and business management systems that unify operations and scale with your organization."
+      link: "/services"
+      list:
+        - "ERP solutions"
+        - "CRM development"
+        - "Business process automation"
+    - logo: "/images/value-proposition/values-icon-3.svg"
+      title: "Mobile Applications"
+      description: "iOS, Android, and cross-platform mobile apps with native performance and clean user experiences."
+      link: "/services"
+      list:
+        - "iOS"
+        - "Android"
+        - "Cross-platform"
+        - "Enterprise mobile"
+    - logo: "/images/value-proposition/values-icon-4.svg"
+      title: "AI & Machine Learning"
+      description: "AI-powered applications, intelligent automation, chatbots, and data analytics built into your software."
+      link: "/services"
+      list:
+        - "AI applications"
+        - "ML solutions"
+        - "Chatbots"
+        - "Data analytics"
+    - logo: "/images/value-proposition/values-icon-1.svg"
+      title: "Bot Development"
+      description: "Telegram, Discord, and custom automation bots that manage communities, moderate, and deliver alerts."
+      link: "/services"
+      list:
+        - "Telegram bots"
+        - "Discord bots"
+        - "Automation bots"
+        - "API integrations"
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "Software Consulting"
+      description: "Architecture consulting, legacy modernization, third-party integrations, and ongoing maintenance."
+      link: "/services"
+      list:
+        - "Architecture"
+        - "Modernization"
+        - "Integrations"
+        - "Maintenance"
+
+testimonial_quote:
+  enable: true
+  title: "You focus on growing the business. We'll handle the <strong>engineering.</strong>"
+  quote: "Before partnering with JMVV Technologies, our operations were held back by legacy spreadsheets and disconnected apps. They built a custom platform and automated our core workflows—saving our team dozens of hours every single week."
+
+single_testimonial:
+  enable: true
+  stats:
+    - value: "45+"
+      label: "Products & Systems Shipped"
+    - value: "99.9%"
+      label: "Uptime & Reliability"
+    - value: "40%"
+      label: "Faster Operational Workflows"
+  testimonial:
+    quote: "They completely transformed how we operate. Instead of juggling disconnected tools, we now have a custom-built ERP and mobile app tailored exactly to our team's workflow."
+    avatar: "/images/avatar.png"
+    name: "Markus"
+    company: "Operations Director, Logistics Co."
+
+growth_process:
+  enable: true
+  title: "Our approach to building software"
+  items:
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "01 Discover"
+      content: "Understand the business, objectives, requirements, and challenges."
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "02 Strategize"
+      content: "Define the architecture, technology stack, and implementation roadmap."
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "03 Design"
+      content: "Create intuitive user experiences and thoughtful interfaces."
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "04 Develop"
+      content: "Build reliable, scalable, and maintainable software."
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "05 Deliver"
+      content: "Test, optimize, deploy, and launch the solution."
+    - logo: "/images/value-proposition/values-icon-2.svg"
+      title: "06 Evolve"
+      content: "Maintain, improve, and scale the product as requirements grow."
+  button:
+    enable: true
+    label: "Start a Project"
+    link: "/contact"
+---

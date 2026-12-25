@@ -1,0 +1,45 @@
+---
+import menu from "../config/menu.json";
+
+const currentPath = Astro.url.pathname;
+const year = new Date().getFullYear();
+
+const columns = [
+  {
+    title: menu.footer_col_1_title,
+    items: menu.footer_primary,
+  },
+  {
+    title: menu.footer_col_2_title,
+    items: menu.footer_resource,
+  },
+  {
+    title: menu.footer_col_3_title,
+    items: menu.footer_legal,
+  },
+];
+---
+
+<footer>
+  <div>
+    {columns.map((col) => (
+      <section>
+        <h2>{col.title}</h2>
+        <ul>
+          {col.items.map((item) => (
+            <li>
+              <a
+                href={item.url}
+                aria-current={currentPath === item.url ? "page" : undefined}
+              >
+                {item.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <p>&copy; {year} JMVV Technologies. All rights reserved.</p>
+</footer>

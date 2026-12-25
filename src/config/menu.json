@@ -1,0 +1,93 @@
+{
+  "main": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "About",
+      "url": "/about"
+    },
+    {
+      "name": "Services",
+      "url": "/services"
+    },
+    {
+      "name": "Careers",
+      "url": "/careers"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "footer_col_1_title": "Company",
+  "footer_col_2_title": "Services",
+  "footer_col_3_title": "Legal",
+  "footer_primary": [
+    {
+      "name": "Home",
+      "url": "/"
+    },
+    {
+      "name": "About Us",
+      "url": "/about"
+    },
+    {
+      "name": "Careers",
+      "url": "/careers"
+    },
+    {
+      "name": "Contact",
+      "url": "/contact"
+    }
+  ],
+  "footer_resource": [
+    {
+      "name": "Web Development",
+      "url": "/services"
+    },
+    {
+      "name": "Enterprise Software",
+      "url": "/services"
+    },
+    {
+      "name": "Mobile App Development",
+      "url": "/services"
+    },
+    {
+      "name": "AI & Machine Learning",
+      "url": "/services"
+    },
+    {
+      "name": "Automation Solutions",
+      "url": "/services"
+    },
+    {
+      "name": "Bot Development",
+      "url": "/services"
+    },
+    {
+      "name": "API & Integrations",
+      "url": "/services"
+    },
+    {
+      "name": "Technology Consulting",
+      "url": "/services"
+    }
+  ],
+  "footer_legal": [
+    {
+      "name": "Privacy Policy",
+      "url": "/privacy-policy"
+    },
+    {
+      "name": "Terms & Conditions",
+      "url": "/terms-and-conditions"
+    },
+    {
+      "name": "Cookie Policy",
+      "url": "/cookie-policy"
+    }
+  ]
+}

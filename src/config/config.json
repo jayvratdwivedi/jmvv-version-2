@@ -1,0 +1,41 @@
+{
+  "site": {
+    "title": "JMVV Technologies",
+    "base_url": "https://jmvvtechnologies.com",
+    "base_path": "/",
+    "trailing_slash": false,
+    "favicon": "/images/favicon.png",
+    "logo": "/images/logo.svg",
+    "logo_width": "160",
+    "logo_height": "45",
+    "logo_text": "JMVV Technologies"
+  },
+  "settings": {
+    "sticky_header": true
+  },
+  "params": {
+    "copyright": "Copyright &copy; 2026 <strong><a target=\"_blank\" href=\"https://jmvvtechnologies.com/\">JMVV Technologies</a></strong>. All Rights Reserved.",
+    "footer_tagline": "Engineering digital solutions that move businesses forward.",
+    "footer_email": "info@jmvvtechnologies.com",
+    "footer_phone": "+91 8564532489",
+    "contact_address": "",
+    "booking": {
+      "calendly": "https://calendly.com/jmvvtechnologies/30-min-meeting",
+      "meeting_duration": "30 minutes"
+    }
+  },
+  "navigation_button": {
+    "enable": true,
+    "label": "Start a Project",
+    "link": "/contact"
+  },
+  "google_tag_manager": {
+    "enable": false,
+    "gtm_id": ""
+  },
+  "metadata": {
+    "meta_author": "JMVV Technologies",
+    "meta_image": "/images/og-image.png",
+    "meta_description": "JMVV Technologies engineers custom software, enterprise applications, web and mobile platforms, AI-powered solutions, and intelligent automation."
+  }
+}

@@ -1,0 +1,49 @@
+---
+import { getEntry } from "astro:content";
+
+const page = await getEntry("pages", "services");
+
+if (!page) {
+  throw new Error("Services page content not found");
+}
+
+const data = page.data as {
+  enable?: boolean;
+  badge?: string;
+  title?: string;
+  content?: string;
+  items?: Array<{
+    logo: string;
+    title: string;
+    description: string;
+    link: string;
+    list: string[];
+  }>;
+};
+
+const { enable = true, badge, title, content, items = [] } = data;
+---
+
+{enable && (
+  <section aria-labelledby="services-heading">
+    {badge && <p>{badge}</p>}
+    {title && <h2 id="services-heading" set:html={title} />}
+    {content && <p>{content}</p>}
+
+    <div>
+      {items.map((item) => (
+        <article>
+          <img src={item.logo} alt={item.title} width="48" height="48" />
+          <h3>{item.title}</h3>
+          <p>{item.description}</p>
+          <ul>
+            {item.list.map((point) => (
+              <li>{point}</li>
+            ))}
+          </ul>
+          <a href={item.link}>Explore {item.title}</a>
+        </article>
+      ))}
+    </div>
+  </section>
+)}

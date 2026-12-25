@@ -1,0 +1,31 @@
+---
+import menu from "../config/menu.json";
+
+const currentPath = Astro.url.pathname;
+
+const normalizePath = (path: string) =>
+  path === "/" ? "/" : path.replace(/\/+$/, "");
+
+const current = normalizePath(currentPath);
+---
+
+<header>
+  <nav aria-label="Main Navigation">
+    <a href="/">JMVV Technologies</a>
+
+    <ul>
+      {menu.main.map((item) => {
+        const target = normalizePath(item.url);
+        const isActive = current === target;
+
+        return (
+          <li>
+            <a href={item.url} aria-current={isActive ? "page" : undefined}>
+              {item.name}
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+</header>

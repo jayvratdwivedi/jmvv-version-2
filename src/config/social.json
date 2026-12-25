@@ -1,0 +1,45 @@
+{
+  "enable": true,
+  "main": [
+    {
+      "name": "Instagram",
+      "icon": "FaInstagram",
+      "link": "https://www.instagram.com/jmvvtechnologies"
+    },
+    {
+      "name": "YouTube",
+      "icon": "FaYoutube",
+      "link": "https://www.youtube.com/jmvvtechnologies"
+    },
+    {
+      "name": "Facebook",
+      "icon": "FaFacebook",
+      "link": "https://www.youtube.com/"
+    },
+    {
+      "name": "LinkedIn",
+      "icon": "FaLinkedin",
+      "link": "https://www.youtube.com/"
+    },
+    {
+      "name": "Discord",
+      "icon": "FaDiscord",
+      "link": "https://www.youtube.com/"
+    },
+    {
+      "name": "X",
+      "icon": "FaXTwitter",
+      "link": "https://www.youtube.com/"
+    },
+    {
+      "name": "GitHub",
+      "icon": "FaGithub",
+      "link": "https://www.youtube.com/"
+    },
+    {
+      "name": "Telegram",
+      "icon": "FaTelegram",
+      "link": "https://www.youtube.com/"
+    }
+  ]
+}
