@@ -20,9 +20,9 @@ interface Props {
 const { title, content, buttonPrimary, buttonSecondary } = Astro.props;
 ---
 
-<section class="relative m-0 min-h-svh w-full overflow-hidden p-0 text-zinc-50">
+<section class="relative m-0 min-h-svh w-full overflow-x-clip p-0 text-zinc-50">
   <!-- Full-bleed background canvas scoped to HeroSection -->
-  <div class="pointer-events-none absolute inset-0 z-0 m-0 h-full w-full p-0">
+  <div class="pointer-events-none absolute inset-0 z-0 m-0 h-full w-full overflow-hidden p-0">
     <GhostFibers
       glowColor="#059669"
       layers={3}
@@ -64,72 +64,76 @@ const { title, content, buttonPrimary, buttonSecondary } = Astro.props;
     />
   </div>
 
-  <!-- Foreground content with Navbar on top -->
-  <div class="site-container relative z-10 flex min-h-svh w-full flex-col">
-    <Navbar />
+  <!-- Single viewport-height foreground layer with shared horizontal indent -->
+  <!-- Single viewport-height foreground layer with shared horizontal indent -->
+  <div class="relative z-10 flex min-h-svh w-full flex-col">
+    <div class="mx-4 box-border flex min-h-svh w-auto flex-1 flex-col sm:mx-8 lg:mx-[var(--site-margin-left)]">
+      <Navbar />
 
-    <div class="flex flex-1 flex-col justify-center px-3 pb-28 pt-10 md:px-4">
-      <div class="m-0 flex max-w-3xl flex-col gap-7 p-0">
-        <h1
-          class="m-0 p-0 text-[1.7rem] font-semibold leading-[1.08] tracking-tight text-black sm:text-[2.8rem] lg:text-[3.2rem]"
-          set:html={title}
-        />
+      <div class="flex flex-1 flex-col justify-center py-12">
+        <div class="m-0 flex max-w-3xl flex-col gap-7 p-0">
+          <!-- pl-1 matches the logo's p-1 inside Navbar so the left edges line up flush -->
+          <h1
+            class="m-0 pl-1 text-[1.7rem] font-semibold leading-[1.08] tracking-tight text-black sm:text-[2.8rem] lg:text-[3.2rem]"
+            set:html={title}
+          />
 
-        <p class="m-0 max-w-xl p-0 text-base leading-relaxed text-zinc-700 sm:text-lg lg:text-xl">
-          {content}
-        </p>
+          <p class="m-0 max-w-xl pl-1 text-base leading-relaxed text-zinc-700 sm:text-lg lg:text-xl">
+            {content}
+          </p>
 
-        <div class="m-0 flex flex-wrap items-center gap-4 px-0 pb-0 pt-3">
-          {buttonPrimary?.enable && (
-            <div class="m-0 shrink-0 p-0">
-              <SpecularButton
-                size="md"
-                radius={10}
-                tint="#18181b"
-                tintOpacity={1}
-                textColor="#fafafa"
-                lineColor="#ffffff"
-                baseColor="#3f3f46"
-                intensity={1}
-                idleIntensity={0.35}
-                shineSize={10}
-                shineFade={34}
-                thickness={1.2}
-                glow={1}
-                followMouse
-                proximity={250}
-                client:visible
-                onClick={() => window.location.assign(buttonPrimary.link)}
-              >
-                {buttonPrimary.label}
-              </SpecularButton>
-            </div>
-          )}
-          {buttonSecondary?.enable && (
-            <div class="m-0 shrink-0 p-0">
-              <SpecularButton
-                size="md"
-                radius={10}
-                tint="#ffffff"
-                tintOpacity={0.16}
-                textColor="#18181b"
-                lineColor="#ffffff"
-                baseColor="#3f3f46"
-                intensity={1}
-                idleIntensity={0.35}
-                shineSize={10}
-                shineFade={34}
-                thickness={1.2}
-                glow={1}
-                followMouse
-                proximity={250}
-                client:visible
-                onClick={() => window.location.assign(buttonSecondary.link)}
-              >
-                {buttonSecondary.label}
-              </SpecularButton>
-            </div>
-          )}
+          <div class="m-0 flex flex-wrap items-center gap-4 px-0 pb-0 pt-3 pl-1">
+            {buttonPrimary?.enable && (
+              <div class="m-0 shrink-0 p-0">
+                <SpecularButton
+                  size="md"
+                  radius={10}
+                  tint="#18181b"
+                  tintOpacity={1}
+                  textColor="#fafafa"
+                  lineColor="#ffffff"
+                  baseColor="#3f3f46"
+                  intensity={1}
+                  idleIntensity={0.35}
+                  shineSize={10}
+                  shineFade={34}
+                  thickness={1.2}
+                  glow={1}
+                  followMouse
+                  proximity={250}
+                  client:visible
+                  onClick={() => window.location.assign(buttonPrimary.link)}
+                >
+                  {buttonPrimary.label}
+                </SpecularButton>
+              </div>
+            )}
+            {buttonSecondary?.enable && (
+              <div class="m-0 shrink-0 p-0">
+                <SpecularButton
+                  size="md"
+                  radius={10}
+                  tint="#ffffff"
+                  tintOpacity={0.16}
+                  textColor="#18181b"
+                  lineColor="#ffffff"
+                  baseColor="#3f3f46"
+                  intensity={1}
+                  idleIntensity={0.35}
+                  shineSize={10}
+                  shineFade={34}
+                  thickness={1.2}
+                  glow={1}
+                  followMouse
+                  proximity={250}
+                  client:visible
+                  onClick={() => window.location.assign(buttonSecondary.link)}
+                >
+                  {buttonSecondary.label}
+                </SpecularButton>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </div>

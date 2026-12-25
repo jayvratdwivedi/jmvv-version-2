@@ -6,7 +6,7 @@ image: ""
 draft: false
 
 banner:
-  title: "Engineering Digital Solutions<br>That Move Businesses Forward."
+  title: "Engineering Digital Solutions<br>That Move Businesses Forward"
   content: "From powerful web platforms and enterprise software to mobile applications, AI-driven solutions, and intelligent automation, JMVV Technologies builds technology tailored to your business goals."
   button_primary:
     enable: true
@@ -16,6 +16,18 @@ banner:
     enable: true
     label: "Explore Our Services"
     link: "/services"
+
+main_features:
+  enable: true
+  title: "Is outdated software slowing down your <strong>business growth?</strong>"
+  content: "Stop wrestling with rigid templates and disconnected tools. We engineer custom web, mobile, and AI-powered systems built to scale with you."
+  items:
+    - "Slow, Outdated Legacy Systems"
+    - "Disconnected Software & Silos"
+    - "Manual, Repetitive Workflows"
+    - "Unscalable Off-the-Shelf Tools"
+    - "Security & Performance Bottlenecks"
+    - "Missed Automation Opportunities"
 
 value_props:
   enable: true
