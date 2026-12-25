@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { getEntry } from "astro:content";
+import "@/styles/global.css";
 
 const page = await getEntry("pages", "home");
 
@@ -8,9 +9,26 @@ if (!page) {
   throw new Error("Homepage content not found");
 }
 
-const { title, meta_title, description } = page.data;
+const { title, meta_title, description, banner } = page.data;
+
+if (!banner) {
+  throw new Error("Homepage banner content not found");
+}
+
+const {
+  title: heroTitle,
+  content: heroContent,
+  button_primary,
+  button_secondary,
+} = banner;
 ---
 
-<Base title={meta_title || title} description={description}>
-  <main></main>
-</Base>
+<Base
+  title={meta_title || title}
+  description={description}
+  showHero
+  heroTitle={heroTitle}
+  heroContent={heroContent}
+  buttonPrimary={button_primary}
+  buttonSecondary={button_secondary}
+/>

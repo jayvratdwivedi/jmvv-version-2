@@ -6,7 +6,7 @@ image: ""
 draft: false
 
 banner:
-  title: "Engineering Digital Solutions That <strong>Move Businesses Forward.</strong>"
+  title: "Engineering Digital Solutions<br>That Move Businesses Forward."
   content: "From powerful web platforms and enterprise software to mobile applications, AI-driven solutions, and intelligent automation, JMVV Technologies builds technology tailored to your business goals."
   button_primary:
     enable: true

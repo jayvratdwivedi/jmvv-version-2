@@ -2,3 +2,41 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/geist";
+
+/* @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+} */
+
+@theme {
+  --container-site: 90rem; /* 1280px — change to 90rem for 1440px */
+  --gutter-site: 0.5rem;
+  --site-margin-left: 150px;
+  --site-margin-right: 150px;;
+}
+
+@layer components {
+  .site-container {
+    width: 100%;
+    max-width: var(--container-site);
+    margin-inline: var(--site-margin-left) var(--site-margin-right);
+    padding-inline: var(--gutter-site);
+  }
+
+  @media (min-width: 768px) {
+    .site-container {
+      --gutter-site: 0.75rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .site-container {
+      --gutter-site: 1rem;
+    }
+  }
+}

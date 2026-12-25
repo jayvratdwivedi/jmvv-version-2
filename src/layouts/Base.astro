@@ -1,17 +1,39 @@
 ---
+import Footer from "@/components/Footer.astro";
+import Navbar from "@/components/Navbar.astro";
+import HeroSection from "@/components/HeroSection.astro";
+import "@/styles/global.css";
+import ServiceCard from "@/components/ServiceCard.astro";
+
+interface ButtonConfig {
+  enable?: boolean;
+  label: string;
+  link: string;
+}
+
 interface Props {
   title?: string;
   description?: string;
+  showHero?: boolean;
+  heroTitle?: string;
+  heroContent?: string;
+  buttonPrimary?: ButtonConfig;
+  buttonSecondary?: ButtonConfig;
 }
 
-const { title = "JMVV Technologies", description = "" } = Astro.props;
-import Footer from "@/components/Footer.astro";
-import Navbar from "@/components/Navbar.astro";
-import ServiceCard from "@/components/ServiceCard.astro";
+const {
+  title = "JMVV Technologies",
+  description = "",
+  showHero = false,
+  heroTitle = "",
+  heroContent = "",
+  buttonPrimary,
+  buttonSecondary,
+} = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class="m-0 p-0">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -23,9 +45,19 @@ import ServiceCard from "@/components/ServiceCard.astro";
   </head>
 
   <body>
-    <Navbar />
-    <ServiceCard />
+    <
+    {showHero ? (
+      <HeroSection
+        title={heroTitle}
+        content={heroContent}
+        buttonPrimary={buttonPrimary}
+        buttonSecondary={buttonSecondary}
+      />
+    ) : (
+      <Navbar />
+    )}
+    ><!-- <ServiceCard /> -->
     <slot />
-    <Footer />
+    <!-- <Footer /> -->
   </body>
 </html>

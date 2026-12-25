@@ -1,0 +1,137 @@
+---
+import Navbar from "@/components/Navbar.astro";
+import GhostFibers from "@/components/GhostFibers.tsx";
+import SpecularButton from "@/components/SpecularButton.tsx";
+import "@/styles/global.css";
+
+interface ButtonConfig {
+  enable?: boolean;
+  label: string;
+  link: string;
+}
+
+interface Props {
+  title: string;
+  content: string;
+  buttonPrimary?: ButtonConfig;
+  buttonSecondary?: ButtonConfig;
+}
+
+const { title, content, buttonPrimary, buttonSecondary } = Astro.props;
+---
+
+<section class="relative m-0 min-h-svh w-full overflow-hidden p-0 text-zinc-50">
+  <!-- Full-bleed background canvas scoped to HeroSection -->
+  <div class="pointer-events-none absolute inset-0 z-0 m-0 h-full w-full p-0">
+    <GhostFibers
+      glowColor="#059669"
+      layers={3}
+      twist={0.7}
+      threads={120}
+      fiberStyle="lines"
+      depthOfField={0.45}
+      hoverEffect="focus"
+      intro
+      mouseInteraction
+      lineColor="#065f46"
+      secondaryColor="#0284c7"
+      gradient="depth"
+      waves={1.5}
+      volume={1.1}
+      spread={1}
+      scale={1}
+      rotation={18}
+      perspective={0.65}
+      density={1}
+      thickness={1}
+      tips={0}
+      foldGlow={2}
+      speed={1}
+      flow={0.4}
+      rollSpeed={0.15}
+      focusDepth={0}
+      particles={0.25}
+      sparkle={0.2}
+      glow={0.8}
+      brightness={1}
+      vignette={0.3}
+      grain={0.06}
+      mouseStrength={1}
+      pulseOnClick
+      lightMode={false}
+      client:load
+      className="m-0 h-full w-full p-0"
+    />
+  </div>
+
+  <!-- Foreground content with Navbar on top -->
+  <div class="site-container relative z-10 flex min-h-svh w-full flex-col">
+    <Navbar />
+
+    <div class="flex flex-1 flex-col justify-center px-3 pb-28 pt-10 md:px-4">
+      <div class="m-0 flex max-w-3xl flex-col gap-7 p-0">
+        <h1
+          class="m-0 p-0 text-[1.7rem] font-semibold leading-[1.08] tracking-tight text-black sm:text-[2.8rem] lg:text-[3.2rem]"
+          set:html={title}
+        />
+
+        <p class="m-0 max-w-xl p-0 text-base leading-relaxed text-zinc-700 sm:text-lg lg:text-xl">
+          {content}
+        </p>
+
+        <div class="m-0 flex flex-wrap items-center gap-4 px-0 pb-0 pt-3">
+          {buttonPrimary?.enable && (
+            <div class="m-0 shrink-0 p-0">
+              <SpecularButton
+                size="md"
+                radius={10}
+                tint="#18181b"
+                tintOpacity={1}
+                textColor="#fafafa"
+                lineColor="#ffffff"
+                baseColor="#3f3f46"
+                intensity={1}
+                idleIntensity={0.35}
+                shineSize={10}
+                shineFade={34}
+                thickness={1.2}
+                glow={1}
+                followMouse
+                proximity={250}
+                client:visible
+                onClick={() => window.location.assign(buttonPrimary.link)}
+              >
+                {buttonPrimary.label}
+              </SpecularButton>
+            </div>
+          )}
+          {buttonSecondary?.enable && (
+            <div class="m-0 shrink-0 p-0">
+              <SpecularButton
+                size="md"
+                radius={10}
+                tint="#ffffff"
+                tintOpacity={0.16}
+                textColor="#18181b"
+                lineColor="#ffffff"
+                baseColor="#3f3f46"
+                intensity={1}
+                idleIntensity={0.35}
+                shineSize={10}
+                shineFade={34}
+                thickness={1.2}
+                glow={1}
+                followMouse
+                proximity={250}
+                client:visible
+                onClick={() => window.location.assign(buttonSecondary.link)}
+              >
+                {buttonSecondary.label}
+              </SpecularButton>
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

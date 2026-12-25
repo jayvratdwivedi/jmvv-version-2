@@ -1,5 +1,10 @@
 ---
 import menu from "../config/menu.json";
+import config from "../config/config.json";
+import SpecularButton from "@/components/SpecularButton.tsx";
+import "@/styles/global.css";
+
+const { logo, logo_width, logo_height } = config.site;
 
 const currentPath = Astro.url.pathname;
 
@@ -7,25 +12,71 @@ const normalizePath = (path: string) =>
   path === "/" ? "/" : path.replace(/\/+$/, "");
 
 const current = normalizePath(currentPath);
+const cta = config.navigation_button;
 ---
 
-<header>
-  <nav aria-label="Main Navigation">
-    <a href="/">JMVV Technologies</a>
+<header class="inset-x-0 top-0 z-50 m-0 p-0">
+  <nav
+    class="my-0 flex w-full max-w-[1440px] items-center justify-between gap-6 px-2 py-5 md:px-4"
+    aria-label="Main Navigation"
+  >
+    <a href="/" aria-label="JMVV Technologies" class="m-0 shrink-0 p-1">
+      <img
+        src={logo}
+        width={logo_width}
+        height={logo_height}
+        alt="JMVV Technologies"
+        loading="eager"
+        class="m-0 block h-10 w-auto p-0"
+      />
+    </a>
 
-    <ul>
+    <ul class="m-0 flex flex-1 list-none items-center justify-center gap-8 p-0">
       {menu.main.map((item) => {
         const target = normalizePath(item.url);
         const isActive = current === target;
 
         return (
-          <li>
-            <a href={item.url} aria-current={isActive ? "page" : undefined}>
+          <li class="m-0 p-0">
+            <a
+              href={item.url}
+              aria-current={isActive ? "page" : undefined}
+              class:list={[
+                "inline-block px-2 py-1 text-sm font-medium tracking-wide transition-colors hover:text-black",
+                isActive ? "text-black" : "text-black/75",
+              ]}
+            >
               {item.name}
             </a>
           </li>
         );
       })}
     </ul>
+
+    <div class="m-0 shrink-0 pl-2">
+      {cta.enable && (
+        <SpecularButton
+          size="md"
+          radius={10}
+          tint="#18181b"
+          tintOpacity={1}
+          textColor="#fafafa"
+          lineColor="#ffffff"
+          baseColor="#3f3f46"
+          intensity={1}
+          idleIntensity={0.35}
+          shineSize={10}
+          shineFade={34}
+          thickness={1.2}
+          glow={1}
+          followMouse
+          proximity={250}
+          client:visible
+          onClick={() => window.location.assign(cta.link)}
+        >
+          {cta.label}
+        </SpecularButton>
+      )}
+    </div>
   </nav>
 </header>
